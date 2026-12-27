@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F3F1EB" />
+    <meta
+      name="description"
+      content="北京纵横驰骋汽车技术有限公司西北旺分店 · 会员后台管理系统。"
+    />
+    <title>纵横驰骋 · 西北旺会员后台</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="纵横驰骋" />
+    <meta name="apple-mobile-web-app-title" content="纵横驰骋" />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('zhzc-xibei-admin-v1');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme =
+            parsed && parsed.settings && parsed.settings.theme === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+*.local
+.DS_Store
+*.log
+# codegraph (machine-local index, do not commit)
+.codegraph/
+# local agent / skill state, do not commit
+.agents/
+.omo/
