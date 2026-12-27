@@ -2,11 +2,19 @@
 
 北京纵横驰骋汽车技术有限公司 **西北旺分店** 的移动端优先会员后台管理系统。纯前端应用，默认超管店长 **何金良** 视角、默认 **浅色模式**，聚焦特斯拉深度养护，同时覆盖路虎、宝马、奔驰、大众等品牌套餐。
 
+## 在线访问（GitHub Pages）
+
+- 站点：<https://beibei-csfan.github.io/zongheng-xibeiwang-admin/>
+- 仓库：<https://github.com/beibei-csfan/zongheng-xibeiwang-admin>
+- 部署：推送 `main` 自动触发 `.github/workflows/deploy-pages.yml`（`bun install --frozen-lockfile` → `bun run typecheck` → `bunx vite build --base=/zongheng-xibeiwang-admin/` → 复制 `dist/index.html` 为 `dist/404.html` 做 SPA 深链回退 → `actions/deploy-pages@v4`）。
+- 纯静态托管不提供 `/api/health`；本应用数据全部在浏览器 `localStorage`，不依赖后端接口。
+
 ## 快速开始
 
 ```bash
-cd /root/workspace/baobao/1227_he/apps/zongheng-xibeiwang-admin
-bun install --registry=https://mirrors.tencentyun.com/npm/
+git clone https://github.com/beibei-csfan/zongheng-xibeiwang-admin.git
+cd zongheng-xibeiwang-admin
+bun install        # bun.lock 已指向公网 registry.npmjs.org，CI 可直接安装
 bun run dev        # http://localhost:5173
 ```
 
@@ -19,7 +27,7 @@ bun run dev        # http://localhost:5173
 | `bun run start` | Bun 静态托管 `dist/`（端口 3000，带 `/api/health` 与 SPA 回退） |
 | `bun test` | 运行 store / reducer / selector / 工具函数单元测试 |
 
-> 安装依赖时腾讯镜像地址必须带末尾 `/`（`https://mirrors.tencentyun.com/npm/`），否则 Bun 会解析到 404。
+> 如需用腾讯镜像加速本地安装，可加 `--registry=https://mirrors.tencentyun.com/npm/`（末尾 `/` 必须保留）；但不要把被改写为内网 tarball 地址的 `bun.lock` 提交，否则 GitHub Actions 无法解析。
 
 ## 核心能力
 
